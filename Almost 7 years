@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Casi 7 años... - Susurro misterioso</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300&display=swap');
+
+  body {
+    background: linear-gradient(135deg, #000000, #0a0a0a 70%);
+    color: #dddcdc;
+    font-family: 'Cormorant Garamond', serif;
+    font-weight: 300;
+    font-size: 1.3rem;
+    line-height: 1.8;
+    margin: 0;
+    padding: 3rem 2rem;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+  }
+
+  #container {
+    max-width: 700px;
+    cursor: pointer;
+    user-select: none;
+    position: relative;
+  }
+
+  #title {
+    font-size: 2.6rem;
+    font-weight: 400;
+    text-align: center;
+    margin-bottom: 2rem;
+    color: #c9a66b;
+    text-shadow: 0 0 10px #bfa45a;
+  }
+
+  #text {
+    opacity: 0;
+    transition: opacity 1.8s ease;
+    margin-bottom: 2rem;
+    text-shadow:
+       0 0 6px #333,
+       0 0 12px rgba(255, 255, 255, 0.15);
+  }
+
+  #text.visible {
+    opacity: 1;
+  }
+
+  #closing {
+    font-style: italic;
+    color: #c9a66b;
+    font-weight: 400;
+    margin-top: 3rem;
+    text-align: center;
+    white-space: pre-wrap;
+    letter-spacing: 0.05em;
+    opacity: 0;
+    border-top: 1px solid #5e4a18;
+    padding-top: 1.5rem;
+    min-height: 4em;
+  }
+
+  .typing {
+    border-right: 2px solid #c9a66b;
+    animation: blink-caret 0.7s step-end infinite;
+  }
+
+  @keyframes blink-caret {
+    from, to { border-color: transparent; }
+    50% { border-color: #c9a66b; }
+  }
+
+  #hint {
+    font-size: 1rem;
+    color: #7a6a2c;
+    text-align: center;
+    margin-top: 2rem;
+    font-style: italic;
+  }
+</style>
+</head>
+<body>
+  <div id="container" title="Haz click para avanzar">
+    <div id="title">Casi 7 años...</div>
+    <div id="text"></div>
+    <div id="closing"></div>
+    <div id="hint">Haz click para seguir...</div>
+  </div>
+
+<script>
+  const paragraphs = [
+    "Casi siete años. Lo suficiente para saber —sin necesidad de pruebas, sin lógica— que no hay una vida donde yo exista y tú no.",
+    "No es exageración. No es drama. Es algo más simple, más crudo, más real. Como respirar. Como doler.",
+    "He vivido todo este tiempo entre intentos de olvido y recuerdos que se niegan a morir. Y aun cuando el mundo giraba, cuando todo parecía avanzar… tú seguías ahí. Invisible. Presente. Como una nota que no deja de sonar incluso cuando la canción ya terminó.",
+    "A veces me convenzo de que te he dejado ir. Pero bastan unos segundos —una canción, una foto, un olor— y vuelves. No tú, exactamente. Sino lo que eras. Lo que éramos.",
+    "Y me pregunto si alguna vez tú también sentiste que lo nuestro no terminó. Solo se suspendió. Como una historia interrumpida a la mitad de una frase.",
+    "No sé si me amas. Ni siquiera sé si me recuerdas de verdad. Pero yo… yo te sigo amando en voz baja. Con una paciencia absurda. Con una lealtad que ni entiendo.",
+    "Porque no es que te esté esperando. Es que nunca supe cómo despedirme de ti sin romperme por completo.",
+    "Y si un día te tengo al frente, si alguna vez me miras de nuevo, yo sabré. Por tus ojos. Por cómo tiemblan tus palabras. O por ese silencio que solo tú y yo sabemos entender."
+  ];
+
+  const closingText = `Casi siete años. Y sigo creyendo que si el mundo me diera a elegir otra vez,
+serías tú. Todas las veces. Todos los años. Todas las vidas. Tú.
+
+¿Esto es un final?`;
+
+  let index = 0;
+  const container = document.getElementById('container');
+  const textDiv = document.getElementById('text');
+  const closingDiv = document.getElementById('closing');
+  const hintDiv = document.getElementById('hint');
+
+  function showParagraph(i) {
+    textDiv.classList.remove('visible');
+    setTimeout(() => {
+      textDiv.textContent = paragraphs[i];
+      textDiv.classList.add('visible');
+    }, 600);
+  }
+
+  function typeClosing(text, i = 0) {
+    if(i <= text.length) {
+      closingDiv.textContent = text.slice(0, i);
+      closingDiv.classList.add('typing');
+      setTimeout(() => typeClosing(text, i + 1), 70);
+    } else {
+      closingDiv.classList.remove('typing');
+      closingDiv.style.opacity = 1;
+      hintDiv.textContent = "Gracias por leer...";
+    }
+  }
+
+  container.addEventListener('click', () => {
+    if(index < paragraphs.length) {
+      showParagraph(index);
+      index++;
+      if(index === paragraphs.length){
+        setTimeout(() => {
+          typeClosing(closingText);
+        }, 900);
+      }
+    }
+  });
+
+  // Mostrar el primer párrafo al cargar
+  showParagraph(0);
+  index = 1;
+</script>
+</body>
+</html>
